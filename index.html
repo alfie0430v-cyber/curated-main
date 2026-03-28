@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curated - Discover Products You'll love</title>
+  </head>
+  <body>
+    <div id="root">
+      <div style="display: flex; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; color: #666;">
+        <div style="text-align: center;">
+          <div style="width: 40px; height: 40px; border: 3px solid #f3f3f3; border-top: 3px solid #000; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+          <p>Initializing Curated...</p>
+        </div>
+      </div>
+    </div>
+    <style>
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script>
+      // Emergency error reporting
+      window.onerror = function(msg, url, line, col, error) {
+        var root = document.getElementById('root');
+        if (root) {
+          root.innerHTML = '<div style="padding: 40px; text-align: center; font-family: sans-serif;">' +
+            '<h1 style="color: #e53e3e;">Startup Error</h1>' +
+            '<p>Something went wrong while loading the app.</p>' +
+            '<pre style="background: #f7fafc; padding: 20px; border-radius: 8px; text-align: left; display: inline-block; max-width: 100%; overflow: auto;">' +
+            'Message: ' + msg + '\n' +
+            'URL: ' + url + '\n' +
+            'Line: ' + line + '\n' +
+            'Error: ' + (error ? error.stack : 'N/A') +
+            '</pre>' +
+            '<br><br><button onclick="window.location.reload()" style="padding: 12px 24px; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Try Again</button>' +
+            '</div>';
+        }
+        return false;
+      };
+      console.log('Index.html: Emergency error handler active');
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

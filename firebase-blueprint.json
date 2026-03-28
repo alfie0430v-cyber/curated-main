@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A curated affiliate product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "commission": { "type": "number" },
+        "url": { "type": "string" },
+        "img": { "type": "string" },
+        "review": { "type": "string" },
+        "emoji": { "type": "string" },
+        "desc": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "clicks": { "type": "integer" },
+        "convs": { "type": "integer" },
+        "earnings": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "url"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "A blog post for the storefront",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "author": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "content"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "App-wide settings",
+      "type": "object",
+      "properties": {
+        "affId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of curated products"
+    },
+    "/blogs/{blogId}": {
+      "schema": "BlogPost",
+      "description": "Collection of blog posts"
+    },
+    "/settings/config": {
+      "schema": "Settings",
+      "description": "Global app settings"
+    }
+  }
+}
